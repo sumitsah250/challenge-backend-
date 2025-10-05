@@ -24,6 +24,16 @@ db = client[os.environ['DB_NAME']]
 # Create the main app without a prefix
 app = FastAPI(title="AquaGuard Farming API", version="1.0.0")
 
+@app.get("/")
+def root():
+    return {
+        "message": "🌱 Welcome to AquaGuard Farming API — Deployed on Render 🚀",
+        "docs": "/docs",
+        "health_check": "/api/health",
+        "api_prefix": "/api"
+    }
+
+
 # Create a router with the /api prefix
 api_router = APIRouter(prefix="/api")
 
