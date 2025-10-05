@@ -1,10 +1,16 @@
 services:
   - type: web
-    name: my-python-server
+    name: aquaguard-api
     env: python
     plan: free
     buildCommand: "pip install -r requirements.txt"
-    startCommand: "python server.py"
+    startCommand: "uvicorn server:app --host 0.0.0.0 --port $PORT"
     envVars:
       - key: PYTHON_VERSION
         value: 3.10
+      - key: MONGO_URL
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: CORS_ORIGINS
+        value: "*"
